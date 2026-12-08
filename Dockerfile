@@ -10,7 +10,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
 # LAYERNORM_TYPE=torch avoids compiling the CUDA LayerNorm extension, which
 # needs nvcc that the CUDA base image does not ship.
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        python3 python3-pip python3-venv ca-certificates git gcc g++ \
+        python3 python3-pip python3-venv python3-dev ca-certificates git gcc g++ \
     && rm -rf /var/lib/apt/lists/* \
     && python3 -m venv /opt/venv \
     && pip install --upgrade pip \
